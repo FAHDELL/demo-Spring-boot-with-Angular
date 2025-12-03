@@ -1,0 +1,9 @@
+mat-form-field {
+  display: block;
+}
+
+.log-container {
+  width: 600px;
+  justify-content: center;
+  margin: auto;
+}

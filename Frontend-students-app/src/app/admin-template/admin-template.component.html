@@ -1,0 +1,57 @@
+<mat-toolbar color="primary">
+  <button mat-icon-button (click)="drawer.toggle()">
+    <mat-icon> menu </mat-icon>
+  </button>
+  <span class="space"></span>
+  <button routerLink="/admin/home" mat-button>Home</button>
+  <button routerLink="/admin/profile" mat-button>Profile</button>
+  <button
+    *ngIf="authService.role.includes('ADMIN')"
+    mat-button
+    [matMenuTriggerFor]="importMenu"
+  >
+    <mat-icon iconPositionEnd> arrow_drop_down </mat-icon>
+    Import
+  </button>
+  <mat-menu #importMenu>
+    <button routerLink="/admin/loadstudents" mat-menu-item>
+      Load Students
+    </button>
+    <button routerLink="/admin/loadpayments" mat-menu-item>
+      Load Payments
+    </button>
+  </mat-menu>
+  <button mat-button *ngIf="authService.authenticated == true">
+    {{ authService.username }}
+  </button>
+  <button (click)="logout()" mat-raised-button color="accent">Logout</button>
+</mat-toolbar>
+<mat-drawer-container>
+  <mat-drawer #drawer mode="side" position="start" opened="true">
+    <mat-nav-list>
+      <mat-list-item>
+        <button routerLink="/admin/dashboard" mat-button>
+          <mat-icon>dashboard</mat-icon>
+          Dashboard
+        </button>
+      </mat-list-item>
+      <mat-list-item>
+        <button routerLink="/admin/students" mat-button>
+          <mat-icon>dashboard</mat-icon>
+          Students
+        </button>
+      </mat-list-item>
+      <mat-list-item>
+        <button routerLink="/admin/payments" mat-button>
+          <mat-icon>dashboard</mat-icon>
+          Payments
+        </button>
+      </mat-list-item>
+    </mat-nav-list>
+  </mat-drawer>
+  <mat-drawer-content>
+    <div style="min-height: 600px">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-drawer-content>
+</mat-drawer-container>

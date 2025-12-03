@@ -1,0 +1,21 @@
+.container {
+  display: flex;
+  gap: 20px; /* espace entre formulaire et pdf */
+  align-items: flex-start;
+}
+
+mat-card {
+  flex: 1; /* chaque card prend la même largeur */
+}
+
+.pdf-viewer {
+  width: 100%;
+  height: 90vh;
+  border: 1px solid #ddd;
+}
+
+.payment-form {
+  display: flex;
+  flex-direction: column; /* champs واحد تحت واحد */
+  gap: 15px;
+}
